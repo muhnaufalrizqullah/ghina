@@ -1,0 +1,206 @@
+/* --- Reset & Base Styling --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121214; /* Vibe dark mode modern */
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* --- Container HP --- */
+.phone-container {
+    background-color: #1a1a1e;
+    width: 100%;
+    max-width: 390px; /* Standar layar mobile */
+    height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+/* Sembunyikan Input Radio Asli */
+input[type="radio"] {
+    display: none;
+}
+
+/* --- Wrapper Konten & Animasi Slide --- */
+.content-wrapper {
+    flex: 1;
+    display: flex;
+    width: 300%; /* Total 3 halaman */
+    height: calc(100vh - 75px);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page {
+    width: 33.333%;
+    height: 100%;
+    padding: 30px 20px;
+    overflow-y: auto; /* Biar bisa di-scroll ke bawah kalau teks panjang */
+}
+
+/* --- Logika Navigasi Tab --- */
+#tab1:checked ~ .content-wrapper { transform: translateX(0); }
+#tab2:checked ~ .content-wrapper { transform: translateX(-33.333%); }
+#tab3:checked ~ .content-wrapper { transform: translateX(-66.666%); }
+
+/* --- Style Tab 1: Congrast --- */
+.profile-card {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #ff7b93, #ffae7d);
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+}
+
+.profile-card h2 { font-size: 1.4rem; font-weight: 800; }
+.username { color: #8a8a93; font-size: 0.85rem; margin-top: 4px; }
+
+.stats-box {
+    background-color: #26262b;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.stats-box h3 { font-size: 1rem; margin-bottom: 15px; color: #ff7b93; }
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    padding: 8px 0;
+    border-bottom: 1px solid #323238;
+}
+.stat-line:last-child { border: none; }
+
+.welcome-note {
+    background-color: #26262b;
+    padding: 15px;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #cca4a4;
+}
+
+/* --- Style Tab 2: Moments --- */
+.page-gallery h2 { margin-bottom: 5px; font-weight: 800; }
+.page-gallery .sub { font-size: 0.8rem; color: #8a8a93; margin-bottom: 25px; }
+
+.gallery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.polaroid {
+    background-color: #ffffff;
+    padding: 12px;
+    padding-bottom: 18px;
+    border-radius: 4px;
+    transform: rotate(-1deg);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+.polaroid:nth-child(even) { transform: rotate(1.5deg); }
+
+.photo-holder {
+    width: 100%;
+    height: 220px;
+    background-color: #ddd;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.photo-holder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.caption {
+    color: #121214;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* --- Style Tab 3: Wishes --- */
+.page-wish h2 { margin-bottom: 25px; font-weight: 800; }
+
+.wish-card {
+    background-color: #26262b;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-left: 4px solid #ffae7d;
+}
+
+.wish-icon { font-size: 1.5rem; }
+.wish-card h4 { font-size: 1rem; font-weight: 700; }
+.wish-card p { font-size: 0.85rem; color: #c9c9d4; line-height: 1.5; }
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    font-weight: 800;
+    color: #ff7b93;
+}
+
+/* --- Bottom Nav Bar --- */
+.bottom-nav {
+    height: 75px;
+    background-color: #222227;
+    border-top: 1px solid #2d2d35;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding-bottom: 10px; /* Space buat hp layar poni bawah */
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    color: #72727e;
+    transition: color 0.3s;
+    width: 33.333%;
+}
+
+.nav-item .icon { font-size: 1.3rem; }
+.nav-item .label { font-size: 0.75rem; font-weight: 700; }
+
+/* Warna tombol berubah pas tab-nya aktif */
+#tab1:checked ~ .bottom-nav .nav-item:nth-child(1),
+#tab2:checked ~ .bottom-nav .nav-item:nth-child(2),
+#tab3:checked ~ .bottom-nav .nav-item:nth-child(3) {
+    color: #ff7b93;
+}
